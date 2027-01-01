@@ -1,7 +1,8 @@
 `bash build.sh /absolute/path/libsurface_plugin_network.dylib` builds the v1
 ABI on macOS 11+; optionally set `SURFACE_MACOS_ARCH`.
 
-`status` uses SystemConfiguration zero-address IPv4 reachability as a route
-availability snapshot for `connected` and `internet`. macOS does not provide
-Android-equivalent Internet validation in this synchronous query; `validated`
-is false, `metered` is null and `transports` is empty. No endpoint is contacted.
+`status` returns a request ID for `poll`. Network.framework supplies the
+first path update, including `connected`, `expensive` and the active
+transports. `internet`, `validated` and `metered` are unknown (`null`).
+No endpoint is contacted. The monitor stops after five seconds without
+an update, on completion, or when the host shuts down.
